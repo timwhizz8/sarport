@@ -1291,10 +1291,18 @@ const app = {
         body: JSON.stringify(payload)
       });
 
-      const data = await res.json();
-      if (!res.ok) throw new Error(data.error || 'Upload failed');
+      const rawText = await res.text();
+      let data = {};
+      try {
+        data = rawText ? JSON.parse(rawText) : {};
+      } catch {
+        data = {};
+      }
+      if (!res.ok) {
+        throw new Error(data.error || `Upload failed (HTTP ${res.status})`);
+      }
 
-      alert(data.message);
+      alert(data.message || 'Your CV has been submitted.');
       await this.fetchProfile();
       this.render();
     } catch (err) {
