@@ -1,0 +1,20 @@
+{
+  "name": "sarport-system",
+  "version": "1.0.0",
+  "description": "Sarport System - Full-Stack Platform for South African Youth Opportunities, Runner Services & ATS CV Builder",
+  "main": "server/server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server/server.js",
+    "dev": "node server/server.js",
+    "pages:build": "node -e \"const fs = require('fs'); fs.mkdirSync('public/data', { recursive: true }); fs.copyFileSync('server/data/opportunitiesData.json', 'public/data/opportunities.json');\"",
+    "deploy": "wrangler pages deploy public --project-name sarport-system"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2"
+  },
+  "devDependencies": {
+    "wrangler": "^4.114.0"
+  }
+}
